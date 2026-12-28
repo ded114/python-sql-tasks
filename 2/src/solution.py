@@ -11,5 +11,25 @@ conn = psycopg.connect(
 
 
 # BEGIN (write your solution here)
+def make_cars_table(conn):
+    with conn.cursor() as curs:
+        curs.execute(
+            "CREATE TABLE cars ("
+            "id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, "
+            "brand TEXT NOT NULL, "
+            "model TEXT NOT NULL"
+            ")"
+        )
 
+def populate_cars_table(conn, cars):
+    with conn.cursor() as curs:
+        curs.executemany(
+            "INSERT INTO cars (brand, model) VALUES (%s, %s)",
+            cars,
+        )
+
+def get_all_cars(conn):
+    with conn.cursor() as curs:
+        curs.execute("SELECT id, brand, model FROM cars ORDER BY brand ASC")
+        return curs.fetchall()
 # END

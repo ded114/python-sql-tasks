@@ -11,5 +11,20 @@ conn = psycopg.connect(
 
 
 # BEGIN (write your solution here)
+def batch_insert(conn, products):
+    params = [(p["name"], p["price"], p["quantity"])
+        for p in products
+    ]
+    with conn.cursor() as curs:
+        curs.executemany(
+            "INSERT INTO products (name, price, quantity) VALUES (%s, %s, %s)",
+            params,
+        )
 
+def get_all_products(conn):
+    with conn.cursor() as curs:
+        curs.execute(
+            "SELECT id, name, price, quantity FROM products ORDER BY price DESC"
+        )
+        return curs.fetchall()
 # END
